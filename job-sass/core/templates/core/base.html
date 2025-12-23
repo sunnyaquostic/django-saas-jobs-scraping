@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}JobSaaS{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        /* Active link highlight */
+        .nav-links li a.active {
+            background-color: #003366;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="{% url 'home' %}" class="logo">JobSaaS</a>
+                <input type="checkbox" id="nav-toggle" class="nav-toggle">
+                <label for="nav-toggle" class="nav-toggle-label">
+                    <span></span>
+                </label>
+                <ul class="nav-links">
+                    <li><a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}">Home</a></li>
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'jobs:search_jobs' %}" class="{% if '/jobs/search/' in request.path %}active{% endif %}">Job Search</a></li>
+                        <li><a href="{% url 'jobs:results' %}" class="{% if '/jobs/results/' in request.path %}active{% endif %}">Job Results</a></li>
+                        <li>
+                            <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">
+                                {% csrf_token %}
+                                <button type="submit">Logout</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li><a href="{% url 'accounts:login' %}" class="{% if '/auth/login/' in request.path %}active{% endif %}">Login</a></li>
+                        <li><a href="{% url 'accounts:signup' %}" class="{% if '/auth/signup/' in request.path %}active{% endif %}">Sign Up</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 JobSaaS. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Optional: close mobile menu after click
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const navToggle = document.getElementById('nav-toggle');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (navToggle.checked) {
+                    navToggle.checked = false;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

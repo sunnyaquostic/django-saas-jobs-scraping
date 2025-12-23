@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+{% block title %}Job Search{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Job Search</h1>
+    <form method="post" class="job-search-form">
+        {% csrf_token %}
+        <textarea name="prompt" placeholder="Enter your job search keywords..." required>{{ prompt }}</textarea>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if result %}
+    <section class="search-results">
+        <h2>Results</h2>
+        <div class="results-container">
+            {{ result|safe }}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+</div>
+{% endblock %}

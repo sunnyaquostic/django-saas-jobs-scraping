@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+
+{% block title %}Job Results | JobSaaS{% endblock %}
+
+{% block content %}
+<h2 style="text-align:center; margin-top:2rem;">Search Results</h2>
+
+{% if results_data %}
+<div class="results-section">
+    {% for item in results_data %}
+        {% for job in item.job_listings %}
+        <div class="job-card">
+            <h3>{{ job.title }}</h3>
+            <p>{{ job.summary }}</p>
+            <p><strong>Type:</strong> {{ job.job_type }} | <strong>Level:</strong> {{ job.level }}</p>
+            <p><strong>Salary:</strong> {{ job.salary }}</p>
+            <p><strong>Posted:</strong> {{ job.posted }} | <strong>Applicants:</strong> {{ job.applicants }}</p>
+            <a href="{{ job.job_url }}" target="_blank">View Job</a>
+        </div>
+        {% endfor %}
+    {% endfor %}
+</div>
+{% else %}
+<p style="text-align:center;">No results found yet.</p>
+{% endif %}
+{% endblock %}
